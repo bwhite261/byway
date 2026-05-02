@@ -1,3 +1,5 @@
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+
 # Byway
 
 Minimal, local-first Markdown journaling app.  
@@ -126,7 +128,7 @@ Switch to preview (`⌘/Ctrl + E`) to see the chart. Dates in `YYYY-MM-DD` forma
 
 ## License
 
-MIT
+MIT - see LICENSE file for details.
 
 
 ## Features
