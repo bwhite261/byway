@@ -1,0 +1,23 @@
+[package]
+name = "byway"
+version = "0.1.0"
+description = "Byway — a minimal local-first Markdown journaling app"
+authors = ["you"]
+edition = "2021"
+
+[build-dependencies]
+tauri-build = { version = "1.5", features = [] }
+
+[dependencies]
+# Tauri itself — the desktop app framework. We enable only the APIs we need
+# (dialog for folder picker, shell for opening external links).
+tauri = { version = "1.5", features = ["dialog-open", "shell-open"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+# walkdir lets us recursively traverse the vault folder.
+walkdir = "2.4"
+
+[features]
+# Default release build; "custom-protocol" is required for production bundles.
+default = ["custom-protocol"]
+custom-protocol = ["tauri/custom-protocol"]
