@@ -2,13 +2,40 @@
   <img src="assets/logo.png" width="120" alt="Byway logo" />
 </p>
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+<h1 align="center">Byway</h1>
 
-# Byway
+<p align="center">
+  Minimal, local-first Markdown journaling app.<br/>
+  No server. No database. No accounts. Just your files.
+</p>
 
-Minimal, local-first Markdown journaling app.  
-Standalone Tauri desktop app. No server, no database, no accounts.  
-Notes are plain `.md` files in a folder you choose.
+<p align="center">
+  <strong>Built with Tauri + Rust for filesystem safety.</strong><br/>
+  All file operations validated in Rust before touching disk.
+</p>
+
+<p align="center">
+  <a href="https://opensource.org/licenses/MIT"><img src="https://img.shields.io/badge/License-MIT-yellow.svg" alt="License: MIT"/></a>
+  <img src="https://img.shields.io/badge/built%20with-Tauri-blue?logo=tauri" alt="Built with Tauri"/>
+  <img src="https://img.shields.io/badge/Rust-orange?logo=rust" alt="Rust"/>
+  <img src="https://img.shields.io/badge/React-blue?logo=react" alt="React"/>
+</p>
+
+---
+
+## About
+
+Byway is built for people who want a journaling app that respects their privacy.
+
+Your notes are plain Markdown files in a folder you choose. You own them completely. 
+They're not locked into a proprietary format or stored on someone else's server.
+
+The Tauri + Rust backend ensures that even if the frontend were compromised, the app 
+cannot read, write, or delete files outside your vault. Every filesystem operation is 
+validated in compiled Rust code before it executes.
+
+Perfect for daily journaling, fitness tracking, project notes, or anything you want 
+to keep private and portable.
 
 ---
 
