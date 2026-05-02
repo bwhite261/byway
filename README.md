@@ -14,8 +14,13 @@ Notes are plain `.md` files in a folder you choose.
 
 ## Screenshots
 
+**Edit Mode** — write in plain Markdown with a minimal, distraction-free editor
 ![Edit Mode](assets/screenshot-edit.png)
+
+**Preview Mode** — rendered Markdown with clickable wiki-links, tags, and charts (`⌘/Ctrl + E` to toggle)
 ![Preview Mode](assets/screenshot-preview.png)
+
+**Tags** — inline `#tags` are automatically indexed and filterable from the sidebar
 ![Tags](assets/screenshot-tags.png)
 
 ---
@@ -29,6 +34,51 @@ Notes are plain `.md` files in a folder you choose.
 - **Wiki links** — `[[Some Note]]` opens or creates that note
 - **Daily notes** — one click opens today's `Daily/YYYY-MM-DD.md`, with `←` / `→` to walk between days
 - **Charts** — a `chart` code block renders a line chart from a Markdown table in the same note
+
+---
+
+## Security & Privacy
+
+Most note-taking apps store your data on someone else's server. Byway doesn't.
+
+All notes are plain `.md` files in a folder you choose — your filesystem is the 
+database. There is no cloud, no sync engine, no account, and no telemetry.
+
+### Filesystem Safety
+
+Every file operation in Byway goes through a Rust backend (via Tauri's IPC bridge)
+rather than directly from the browser. The frontend cannot touch your filesystem 
+freely — it can only call specific, named commands exposed by the Rust backend.
+
+Every one of those commands runs a path validation check before touching disk:
+
+- The requested path is resolved to its absolute, canonical form
+- It is then verified to be inside your chosen vault folder
+- If it isn't, the operation is rejected before any read or write occurs
+
+This means the app cannot — even if the frontend were compromised — read, write,
+or delete files outside your vault. Your Downloads folder, your SSH keys, your 
+Documents — none of it is reachable.
+
+### Why Rust
+
+The backend is written in Rust, which means:
+
+- No garbage collector pausing during file operations
+- Memory safety guaranteed at compile time — entire classes of bugs (buffer 
+  overflows, use-after-free, null pointer dereferences) cannot exist
+- The compiled binary is small, fast, and has no runtime dependencies
+
+### Why This Matters
+
+Most Electron apps give the frontend full Node.js access — your entire filesystem
+is one `require('fs')` call away. Tauri's architecture separates the renderer 
+(a sandboxed WebView) from system access (Rust commands). Byway uses that 
+separation intentionally, so the attack surface for a compromised dependency or 
+malicious note content is as small as possible.
+
+Your notes stay on your machine, readable by any text editor, syncable by any 
+tool you already trust (iCloud, Dropbox, git). Byway is just the interface.
 
 ---
 
